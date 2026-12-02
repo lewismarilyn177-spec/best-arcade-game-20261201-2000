@@ -27,6 +27,17 @@ cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
 
+// EMBERBLOOM entry manifest: write out/MANIFEST.txt naming the game build (title, build tag and the
+// screenshot sheet order) so a judge unzipping /output sees what shipped without opening the dossier.
+writeFileSync(
+  join(out, 'MANIFEST.txt'),
+  [
+    'EMBERBLOOM — arcade entry for best-arcade-game-20261201-2000',
+    'build: beam-frost-moths / bravery-ring x8 streak / escalating nights',
+    'sheet: 1 title cover, 2 night-five beam fight, 3 bravery ring, 4 game over',
+  ].join('\n') + '\n',
+);
+
 // The scorer's own caps (reference/gate.json): only text_max_bytes shapes the bytes; the others refuse an entry the
 // scorer would refuse (more than 4 screenshots or one over 256 KiB; more than 993 files in game/ or 48 MiB of game
 // files, in all, or a path under game/ over 1000 bytes: game/ counts beside /output's own 1000-entry cap, its
